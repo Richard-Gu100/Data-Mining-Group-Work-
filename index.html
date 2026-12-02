@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f5f7">
+  <meta name="description" content="基于图神经网络的社交网络虚假信息传播分析、溯源与干预研究。">
+  <title>传播的结构与时间｜虚假信息研究</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/lab.css">
+</head>
+<body>
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+  <header class="site-header" id="top">
+    <a class="brand" href="#top" aria-label="返回首页">
+      <span class="brand-mark"><i></i><i></i><i></i></span>
+      <span>传播研究 <small>AI3602 · SJTU</small></span>
+    </a>
+    <nav class="desktop-nav" aria-label="主导航">
+      <a href="#framework">研究框架</a>
+      <a href="#detection">早期检测</a>
+      <a href="#propagation">传播规律</a>
+      <a href="#intervention">传播干预</a>
+      <a href="#lab">交互实验室</a>
+      <a href="#conclusion">结论</a>
+    </nav>
+    <a class="header-cta" href="#findings">核心发现 <span>↗</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="打开导航菜单" aria-expanded="false"><span></span><span></span></button>
+  </header>
+  <nav class="mobile-nav" id="mobileNav" aria-label="移动端导航">
+    <a href="#framework">研究框架</a><a href="#detection">早期检测</a><a href="#propagation">传播规律</a>    <a href="#intervention">传播干预</a><a href="#lab">交互实验室</a><a href="#conclusion">结论</a>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="hero-grid"></div>
+      <div class="hero-copy">
+        <p class="eyebrow reveal"><span class="eyebrow-line"></span> SOCIAL NETWORK · GRAPH LEARNING · 2026</p>
+        <h1 class="reveal">理解信息<br><em>如何传播。</em></h1>
+        <p class="hero-desc reveal">基于图神经网络的社交网络虚假信息<br class="desktop-only">传播分析、溯源与干预研究</p>
+        <div class="hero-actions reveal">
+          <a class="button button-light" href="#framework">探索研究 <span>↓</span></a>
+          <a class="text-link" href="#findings">先看核心发现 <span>↗</span></a>
+        </div>
+        <div class="hero-meta reveal"><span>上海交通大学</span><span>AI3602 数据挖掘课程大作业</span></div>
+      </div>
+      <div class="hero-art" aria-label="由节点与连线构成的信息传播网络示意图">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <svg class="network-hero" viewBox="0 0 720 620" role="img" aria-label="抽象传播网络">
+          <defs>
+            <linearGradient id="edge" x1="0" x2="1"><stop stop-color="#9ca3af" stop-opacity=".12"/><stop offset="1" stop-color="#d9e0e8" stop-opacity=".8"/></linearGradient>
+            <radialGradient id="node"><stop stop-color="#fff"/><stop offset="1" stop-color="#a9c7e8"/></radialGradient>
+          </defs>
+          <g class="edges" stroke="url(#edge)" stroke-width="1.25" fill="none">
+            <path d="M358 300L200 180L94 112M200 180L135 315L65 382M200 180L300 80L410 60M358 300L485 180L600 128M358 300L530 330L650 410M358 300L260 460L160 540M358 300L420 485L520 565M200 180L300 270L135 315M300 270L485 180M300 270L530 330M300 270L260 460M485 180L530 330M530 330L420 485M260 460L420 485M94 112L300 80M600 128L650 410M160 540L65 382M410 60L600 128M520 565L650 410"/>
+            <path d="M358 300L94 112M358 300L600 128M358 300L65 382M358 300L650 410M358 300L160 540M358 300L520 565" stroke="#d8e8f8" stroke-width="2"/>
+          </g>
+          <g fill="url(#node)" stroke="#fff" stroke-width="2">
+            <circle cx="358" cy="300" r="13"/><circle cx="200" cy="180" r="8"/><circle cx="94" cy="112" r="5"/><circle cx="135" cy="315" r="6"/><circle cx="65" cy="382" r="4"/><circle cx="300" cy="80" r="6"/><circle cx="410" cy="60" r="4"/><circle cx="485" cy="180" r="8"/><circle cx="600" cy="128" r="5"/><circle cx="530" cy="330" r="7"/><circle cx="650" cy="410" r="5"/><circle cx="260" cy="460" r="7"/><circle cx="160" cy="540" r="4"/><circle cx="420" cy="485" r="8"/><circle cx="520" cy="565" r="5"/>
+          </g>
+          <g fill="#f5a36b"><circle cx="358" cy="300" r="4"/><circle cx="485" cy="180" r="2.5"/><circle cx="260" cy="460" r="2.5"/></g>
+          <circle cx="358" cy="300" r="27" fill="none" stroke="#c9dff4" stroke-width="1" opacity=".5"/>
+        </svg>
+        <div class="art-label label-one"><span class="pulse"></span>传播路径 <b>01—∞</b></div>
+        <div class="art-label label-two">NETWORK GRAPH <b>G = (V, E)</b></div>
+      </div>
+      <a class="scroll-cue" href="#intro"><span></span>向下探索</a>
+      <div class="hero-index">01 <span>/</span> 05</div>
+    </section>
+
+    <section class="intro section-pad" id="intro">
+      <div class="section-kicker reveal">THE QUESTION <span>01 / 05</span></div>
+      <div class="intro-layout">
+        <h2 class="reveal">信息治理，<br><span class="muted">不止于识别真假。</span></h2>
+        <div class="intro-text reveal">
+          <p class="lead">能否尽早识别？信息如何扩散？有限资源下，又应该干预谁、何时启动？</p>
+          <p>本研究将文本建模、图神经网络与传播过程分析结合，构建从事件检测、传播分析到传播干预的三阶段研究框架。</p>
+          <a class="inline-link" href="#framework">查看完整研究框架 <span>↘</span></a>
+        </div>
+      </div>
+      <div class="question-row reveal">
+        <div><span>01</span><b>检测</b><p>从文本与传播结构中<br>寻找早期信号。</p></div>
+        <div><span>02</span><b>分析</b><p>比较传播形态、节奏<br>与关键节点。</p></div>
+        <div><span>03</span><b>干预</b><p>在当前可见图上选点<br>评估阻断效果。</p></div>
+      </div>
+    </section>
+
+    <section class="framework dark-section" id="framework">
+      <div class="section-pad">
+        <div class="section-kicker light-kicker reveal">THREE-PHASE FRAMEWORK <span>02 / 05</span></div>
+        <div class="framework-heading reveal"><h2>从看见信号，<br><em>到改变传播。</em></h2><p>一条完整的研究链路<br>连接识别、理解与行动。</p></div>
+        <div class="phase-track">
+          <article class="phase-card reveal">
+            <div class="phase-top"><span>PHASE 01</span><span>DETECTION</span></div>
+            <div class="phase-visual visual-detect"><div class="mini-doc">SOURCE<br><b>Post text</b></div><div class="mini-lines"><i></i><i></i><i></i></div><div class="mini-node">GCN</div><div class="mini-result">4 classes</div></div>
+            <h3>完整事件检测</h3><p>重建事件传播图，融合源帖文本与结构特征，比较传统模型、GCN 与 GAT。</p>
+            <div class="phase-foot">Twitter15/16 <span>2,291 个事件图</span></div>
+          </article>
+          <article class="phase-card reveal">
+            <div class="phase-top"><span>PHASE 02</span><span>ANALYSIS</span></div>
+            <div class="phase-visual visual-analysis"><svg viewBox="0 0 250 130"><g stroke="#8e9baa" stroke-width="1" opacity=".7"><path d="M125 20L72 55L35 95M125 20L165 52L215 88M72 55L125 95L165 52M125 95L80 120M125 95L200 120"/></g><g fill="#b8d5ef"><circle cx="125" cy="20" r="7"/><circle cx="72" cy="55" r="5"/><circle cx="35" cy="95" r="4"/><circle cx="165" cy="52" r="6"/><circle cx="215" cy="88" r="4"/><circle cx="125" cy="95" r="7"/><circle cx="80" cy="120" r="4"/><circle cx="200" cy="120" r="4"/></g><circle cx="125" cy="95" r="3" fill="#f4a16a"/></svg><span class="visual-caption">CASCADE / TIME / COMMUNITY</span></div>
+            <h3>传播树与模式识别</h3><p>重建回复树与转发级联，分析结构、到达节奏，并用 Hawkes 与聚类刻画扩散模式。</p>
+            <div class="phase-foot">PHEME + Twitter15/16 <span>5 类传播模式</span></div>
+          </article>
+          <article class="phase-card reveal">
+            <div class="phase-top"><span>PHASE 03</span><span>INTERVENTION</span></div>
+            <div class="phase-visual visual-intervene"><div class="intervene-ring"><i></i><i></i><i></i><b>STOP</b></div><div class="cut-line"></div><span class="visual-caption">TARGETED EDGE SUPPRESSION</span></div>
+            <h3>预警触发后的干预</h3><p>逐窗口触发预警，在可见传播图中选择关键账号，进行配对离线回放。</p>
+            <div class="phase-foot">128 次配对回放 <span>每次最多 3 个账号</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="detection section-pad" id="detection">
+      <div class="section-kicker reveal">PHASE 01 · DETECTION <span>03 / 05</span></div>
+      <div class="section-title-row reveal"><h2>越早判断，<br><span class="muted">越难获得完整信息。</span></h2><p>同一批 343 个测试事件。完整观测下，文本与结构融合逻辑回归表现最佳；但真实预警必须面对尚未充分展开的传播图。</p></div>
+      <div class="detection-grid">
+        <div class="metric-panel reveal">
+          <div class="panel-heading"><span>MODEL PERFORMANCE</span><span>Macro-F1</span></div>
+          <div class="big-metric">0.806<small>文本 + 结构融合 LR</small></div>
+          <div class="bar-chart" aria-label="模型 Macro-F1 对比">
+            <div class="bar-row"><span>结构随机森林</span><div><i style="--v:42.9%"></i></div><b>0.429</b></div>
+            <div class="bar-row"><span>TF-IDF + LR</span><div><i style="--v:77.2%"></i></div><b>0.772</b></div>
+            <div class="bar-row highlight"><span>文本 + 结构 LR</span><div><i style="--v:80.6%"></i></div><b>0.806</b></div>
+            <div class="bar-row"><span>GCN（文本 + 结构）</span><div><i style="--v:61.3%"></i></div><b>0.613</b></div>
+            <div class="bar-row"><span>GAT（文本 + 结构）</span><div><i style="--v:53.7%"></i></div><b>0.537</b></div>
+          </div>
+          <p class="chart-note">GNN 为种子 42 / 43 / 44 的均值；传统基线为单种子结果。</p>
+        </div>
+        <div class="snapshot-panel reveal">
+          <div class="panel-heading"><span>EARLY SNAPSHOT</span><span>冻结 GCN · 140 个事件</span></div>
+          <h3>传播信息逐渐积累，<br>检测表现随之变化。</h3>
+          <div class="snapshot-chart">
+            <div class="axis-labels"><span>0.7</span><span>0.5</span><span>0.3</span><span>0.1</span></div>
+            <svg viewBox="0 0 560 250" role="img" aria-label="10、30、60分钟和完整观测的 Macro-F1 趋势图">
+              <g class="chart-grid"><path d="M38 25H540M38 90H540M38 155H540M38 220H540"/></g>
+              <polyline points="65,177 215,157 365,134 515,92" class="line-structure"/>
+              <polyline points="65,115 215,83 365,66 515,35" class="line-text"/>
+              <g class="dot-blue"><circle cx="65" cy="177" r="5"/><circle cx="215" cy="157" r="5"/><circle cx="365" cy="134" r="5"/><circle cx="515" cy="92" r="5"/></g>
+              <g class="dot-orange"><circle cx="65" cy="115" r="5"/><circle cx="215" cy="83" r="5"/><circle cx="365" cy="66" r="5"/><circle cx="515" cy="35" r="5"/></g>
+              <g class="chart-values"><text x="65" y="197">0.213</text><text x="215" y="177">0.313</text><text x="365" y="154">0.447</text><text x="515" y="112">0.665</text><text x="65" y="98">0.422</text><text x="215" y="66">0.516</text><text x="365" y="49">0.572</text></g>
+            </svg>
+            <div class="x-labels"><span>10 min</span><span>30 min</span><span>60 min</span><span>完整观测</span></div>
+          </div>
+          <div class="legend"><span><i class="legend-blue"></i>仅结构</span><span><i class="legend-orange"></i>源帖文本 + 结构</span></div>
+          <div class="callout"><b>0.216</b><span>10 分钟时，虚假类召回率</span><b>0.351</b><span>60 分钟时，虚假类召回率</span></div>
+        </div>
+      </div>
+      <p class="section-footnote reveal">关键限制：纯结构冻结 GCN / GAT 在三个早期窗口的虚假类召回率均为 0。模型不仅要判断真假，也要判断此刻是否已有足够证据。</p>
+    </section>
+
+    <section class="propagation" id="propagation">
+      <div class="propagation-top section-pad">
+        <div class="section-kicker light-kicker reveal">PHASE 02 · PROPAGATION <span>04 / 05</span></div>
+        <div class="section-title-row reveal"><h2>树形相近。<br><em>节奏不同。</em></h2><p>PHEME 回复树显示，谣言并没有形成更复杂的树形结构。真正拉开差异的，是传播到达的时间节奏。</p></div>
+        <div class="stat-strip reveal">
+          <div><strong>6,425</strong><span>PHEME 讨论线程</span></div>
+          <div><strong>104,582</strong><span>帖子</span></div>
+          <div><strong>2,132</strong><span>Twitter 级联</span></div>
+          <div><strong>~889k</strong><span>转发记录</span></div>
+        </div>
+      </div>
+      <div class="tempo-section">
+        <div class="tempo-copy reveal"><span class="mini-kicker">ARRIVAL RHYTHM</span><h3>谣言更早<br>达到传播半程。</h3><p>结构指标差异微弱：树深中位数均为 2，分支因子均为 3。相比之下，半程时间、持续时长与峰值速率呈现更明显差异。</p></div>
+        <div class="tempo-compare reveal">
+          <div class="tempo-row"><div class="tempo-name"><span class="dot rumor"></span>谣言</div><div class="tempo-track"><i style="--w:49%"></i></div><strong>9.0<span>分钟</span></strong></div>
+          <div class="tempo-row"><div class="tempo-name"><span class="dot nonrumor"></span>非谣言</div><div class="tempo-track"><i style="--w:100%"></i></div><strong>18.5<span>分钟</span></strong></div>
+          <div class="tempo-divider"></div>
+          <div class="tempo-row"><div class="tempo-name">持续时长</div><div class="tempo-track"><i style="--w:39%"></i></div><strong>1.5<span>小时</span></strong></div>
+          <div class="tempo-row"><div class="tempo-name">非谣言</div><div class="tempo-track"><i style="--w:100%"></i></div><strong>3.8<span>小时</span></strong></div>
+          <div class="tempo-row peak-row"><div class="tempo-name">峰值速率</div><div class="tempo-track"><i style="--w:100%"></i></div><strong>22.3<span>帖/小时</span></strong></div>
+          <div class="tempo-row"><div class="tempo-name">非谣言</div><div class="tempo-track"><i style="--w:62%"></i></div><strong>13.9<span>帖/小时</span></strong></div>
+          <p class="chart-note">PHEME；半程时间 δ = −0.22，持续时长 δ = −0.23，峰值速率 δ = +0.19。</p>
+        </div>
+      </div>
+      <div class="pattern-section section-pad">
+        <div class="pattern-heading reveal"><span class="mini-kicker">FIVE PROPAGATION PATTERNS</span><h3>五种扩散形态，<br><span class="muted">描述行为，而非判定真假。</span></h3></div>
+        <div class="pattern-grid reveal">
+          <div class="pattern pattern-large"><div class="pattern-art broadcast"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b>广播宽扩散</b><span>33.9%</span></div>
+          <div class="pattern"><div class="pattern-art tail"><i></i><i></i><i></i><i></i><i></i><i></i></div><b>慢速长尾</b><span>25.2%</span></div>
+          <div class="pattern"><div class="pattern-art micro"><i></i><i></i><i></i><i></i><i></i></div><b>迟滞微级联</b><span>20.2%</span></div>
+          <div class="pattern"><div class="pattern-art echo"><i></i><i></i><i></i><i></i></div><b>小圈子回声</b><span>11.4%</span></div>
+          <div class="pattern"><div class="pattern-art chain"><i></i><i></i><i></i><i></i><i></i></div><b>深链级联</b><span>9.4%</span></div>
+        </div>
+        <div class="pattern-bottom reveal"><div><strong>0.965</strong><span>聚类稳定性 ARI</span></div><div><strong>0.162</strong><span>与真实性标签的 Cramér’s V</span></div><div><strong>66%</strong><span>时间特征贡献</span></div><p>传播模式可以稳定归纳扩散行为，但与真假标签仅弱相关；时间特征贡献最高，结构特征次之。</p></div>
+      </div>
+    </section>
+
+    <section class="intervention section-pad" id="intervention">
+      <div class="section-kicker reveal">PHASE 03 · INTERVENTION <span>05 / 05</span></div>
+      <div class="section-title-row reveal"><h2>预警的价值，<br><span class="muted">在于及时行动。</span></h2><p>在同一传播图上进行配对离线回放。每次最多选择 3 个已出现账号，假设其后续传播边有 50% 概率失效。</p></div>
+      <div class="intervention-feature">
+        <div class="intervention-copy reveal">
+          <span class="mini-kicker">PHEME · VERIFIED RUMORS</span>
+          <div class="intervention-number" id="reductionNumber">47.4<span>%</span></div>
+          <h3 id="interventionTitle">第 10 分钟启动</h3>
+          <p id="interventionDescription">相较于第 30 分钟启动，新增参与人数降幅提升 25.6 个百分点。</p>
+          <div class="selector" role="group" aria-label="选择干预方案">
+            <button class="selector-button active" data-case="early" aria-pressed="true">10 分钟 · 3 个账号</button>
+            <button class="selector-button" data-case="baseline" aria-pressed="false">30 分钟 · 3 个账号</button>
+            <button class="selector-button" data-case="more" aria-pressed="false">30 分钟 · 5 个账号</button>
+          </div>
+          <span class="chart-note">选择方案，查看离线回放结果</span>
+        </div>
+        <div class="intervention-visual reveal">
+          <div class="flow-label"><span>WITHOUT INTERVENTION</span><span>WITH INTERVENTION</span></div>
+          <div class="flow-diagram">
+            <div class="flow-side">
+              <div class="flow-root">源帖</div><div class="flow-branches"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="flow-count">更多新增参与者</div>
+            </div>
+            <div class="flow-middle"><span>→</span><small>选择关键账号<br>抑制后续传播边</small><span>→</span></div>
+            <div class="flow-side flow-after">
+              <div class="flow-root">源帖</div><div class="flow-branches"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="flow-count">减少新增参与者</div>
+            </div>
+          </div>
+          <div class="flow-foot"><span>128 次配对回放</span><span>同图 · 同随机数 · 策略对照</span></div>
+        </div>
+      </div>
+      <div class="comparison-table reveal">
+        <div class="table-head"><span>策略对照</span><span>平均新增人数</span><span>平均减少</span><span>降幅</span></div>
+        <div class="table-row"><b>第 10 分钟 · 3 个账号</b><span>— → —</span><strong>—</strong><strong class="accent">47.4%</strong></div>
+        <div class="table-row"><b>第 30 分钟 · 3 个账号</b><span>3.83 → 3.00</span><strong>0.84 人</strong><strong>21.8%</strong></div>
+        <div class="table-row"><b>第 30 分钟 · 5 个账号</b><span>— → —</span><strong>—</strong><strong>22.5%</strong></div>
+        <p class="table-note">第 10 分钟方案的 47.4% 为报告中的提前干预结果；第 30 分钟 3 个名额的表格均值为 3.83 → 3.00。其他方案未在海报中给出平均新增人数，故不补写。</p>
+      </div>
+      <div class="insight-banner reveal"><span>THE TAKEAWAY</span><p>提前 20 分钟启动干预，<br><b>比多给两个名额更有效。</b></p><div class="banner-stat"><strong>+25.6</strong><span>个百分点<br>降幅提升</span></div></div>
+    </section>
+
+    <section class="lab dark-section" id="lab">
+      <div class="lab-grid-bg" aria-hidden="true"></div>
+      <div class="lab-glow" aria-hidden="true"></div>
+      <div class="lab-glow b" aria-hidden="true"></div>
+
+      <div class="lab-head section-pad">
+        <div class="section-kicker light-kicker reveal">RUMOR INTELLIGENCE LAB <span>INTERACTIVE</span></div>
+        <div class="lab-intro">
+          <div class="reveal">
+            <h2>Rumor Intelligence<br><em>Lab.</em></h2>
+            <p class="lab-lede">From detection to understanding, from understanding to intervention.</p>
+          </div>
+          <div class="lab-aside reveal">
+            <p>三个连续的阶段共用同一条传播事件。发现阶段的检测结果进入分析，分析得到的网络与关键节点进入干预模拟，形成一条可以走完的链路。</p>
+            <div class="lab-badges">
+              <button class="lab-chip" id="dataBtn" type="button"><i></i>数据来源 <span class="mono" id="dataChipText">DEMO · SYNTHETIC</span></button>
+              <span class="lab-chip">事件 <span class="mono" id="eventChip">—</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-rail" role="tablist" aria-label="研究阶段">
+          <button class="stage-tab is-active" data-stage="1" role="tab" aria-selected="true" aria-controls="stage1">
+            <span class="stage-num">01</span>
+            <span class="stage-name">DISCOVER<small>谣言发现</small></span>
+            <span class="stage-state">待分析</span>
+          </button>
+          <span class="rail-link"><b></b></span>
+          <button class="stage-tab" data-stage="2" role="tab" aria-selected="false" aria-controls="stage2">
+            <span class="stage-num">02</span>
+            <span class="stage-name">ANALYZE<small>传播分析与溯源</small></span>
+            <span class="stage-state">待接入</span>
+          </button>
+          <span class="rail-link"><b></b></span>
+          <button class="stage-tab" data-stage="3" role="tab" aria-selected="false" aria-controls="stage3">
+            <span class="stage-num">03</span>
+            <span class="stage-name">INTERVENE<small>干预与治理</small></span>
+            <span class="stage-state">待模拟</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="lab-workbench section-pad">
+
+        <!-- ============ STAGE 01 ============ -->
+        <section class="stage-panel is-active" id="stage1" data-stage-panel="1" role="tabpanel" aria-label="谣言发现">
+          <div class="discover-grid">
+            <div class="feed-panel">
+              <div class="feed-bar">
+                <div class="search-field">
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.4 10.4L14 14"/></svg>
+                  <label class="sr-only" for="feedSearch">搜索推文</label>
+                  <input id="feedSearch" type="search" placeholder="搜索推文、账号或话题标签" autocomplete="off">
+                </div>
+                <div class="filter-row">
+                  <label class="sr-only" for="feedTopic">话题筛选</label>
+                  <select class="lab-select" id="feedTopic"><option value="all">全部话题</option></select>
+                  <label class="sr-only" for="feedWindow">时间范围</label>
+                  <select class="lab-select" id="feedWindow">
+                    <option value="all">全部时间</option>
+                    <option value="30">前 30 分钟</option>
+                    <option value="60">前 60 分钟</option>
+                    <option value="120">前 120 分钟</option>
+                  </select>
+                  <label class="sr-only" for="feedSort">排序</label>
+                  <select class="lab-select" id="feedSort">
+                    <option value="retweet" selected>转发量</option>
+                    <option value="latest">最新发布</option>
+                    <option value="risk">风险等级</option>
+                  </select>
+                </div>
+                <div class="feed-meta">
+                  <span id="feedCount">0 条</span>
+                  <span class="stream"><i></i>STREAM · DEMO</span>
+                </div>
+              </div>
+              <div class="feed-list" id="feedList" role="list"></div>
+            </div>
+
+            <aside class="detect-panel">
+              <div class="detect-head">
+                <span class="lab-label"><i></i>Detection Panel</span>
+                <span class="demo-flag">DEMO INFERENCE</span>
+              </div>
+              <div class="detect-empty" id="detectEmpty">
+                <div class="ring"><b>0.000</b></div>
+                <p>从左侧信息流选择一条推文，查看特征抽取、行为分析与风险判断过程。</p>
+              </div>
+              <div class="detect-body" id="detectBody" hidden>
+                <div id="selTweet" class="sel-tweet"></div>
+                <div class="detect-actions">
+                  <button class="lab-btn primary" id="analyzeBtn" type="button">ANALYZE TWEET</button>
+                  <button class="lab-btn" id="clearBtn" type="button">清除</button>
+                </div>
+
+                <ol class="pipeline" id="pipeline">
+                  <li class="pipe-step" data-step="0"><span class="dot"></span><span class="name">Text Feature Extraction</span><span class="ms">文本</span><i class="bar"></i></li>
+                  <li class="pipe-step" data-step="1"><span class="dot"></span><span class="name">User Behavior Analysis</span><span class="ms">账号</span><i class="bar"></i></li>
+                  <li class="pipe-step" data-step="2"><span class="dot"></span><span class="name">Propagation Feature Analysis</span><span class="ms">传播</span><i class="bar"></i></li>
+                  <li class="pipe-step" data-step="3"><span class="dot"></span><span class="name">Model Inference</span><span class="ms">推断</span><i class="bar"></i></li>
+                </ol>
+
+                <div class="result" id="detectResult" hidden>
+                  <div class="verdict-row">
+                    <div>
+                      <div class="verdict-label">DETECTION RESULT</div>
+                      <div class="verdict-value" id="verdictValue">—</div>
+                      <div class="verdict-sub" id="verdictSub">—</div>
+                    </div>
+                    <div class="gauge">
+                      <svg viewBox="0 0 132 76" aria-hidden="true">
+                        <path class="track" d="M14 66A52 52 0 0 1 118 66"/>
+                        <path class="fill" id="gaugeFill" d="M14 66A52 52 0 0 1 118 66"/>
+                      </svg>
+                      <div class="gauge-text"><b id="gaugeNum">0</b><span>CONFIDENCE</span></div>
+                    </div>
+                  </div>
+                  <div class="score-grid">
+                    <div class="score-cell"><span>Risk Score</span><b id="riskScore">—<small>/100</small></b></div>
+                    <div class="score-cell"><span>Risk Level</span><b id="riskLevel">—</b></div>
+                  </div>
+                  <div class="feature-block">
+                    <div class="feature-head"><span>Feature Contribution</span><span>权重</span></div>
+                    <div id="featureList"></div>
+                  </div>
+                  <div class="evidence">
+                    <div class="feature-head" style="margin-top:0"><span>关键判断依据</span></div>
+                    <ul id="evidenceList"></ul>
+                  </div>
+                  <div class="trace-wrap">
+                    <button class="lab-btn primary" id="traceBtn" type="button">CONFIRM &amp; TRACE <span class="arw">→</span></button>
+                    <p class="trace-note">将事件 <b id="traceEventId">—</b> 与检测结论传入阶段 02</p>
+                  </div>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ============ STAGE 02 ============ -->
+        <section class="stage-panel" id="stage2" data-stage-panel="2" role="tabpanel" aria-label="传播分析">
+          <div class="analyze-grid">
+            <div class="graph-panel">
+              <div class="graph-toolbar">
+                <div class="view-tabs" role="tablist" aria-label="分析视图">
+                  <button class="view-tab is-active" data-view="overview" role="tab" aria-selected="true">Network Overview</button>
+                  <button class="view-tab" data-view="timeline" role="tab" aria-selected="false">Propagation Timeline</button>
+                  <button class="view-tab" data-view="influencers" role="tab" aria-selected="false">Key Influencers</button>
+                  <button class="view-tab" data-view="community" role="tab" aria-selected="false">Community</button>
+                  <button class="view-tab" data-view="paths" role="tab" aria-selected="false">Diffusion Paths</button>
+                </div>
+                <div class="graph-tools">
+                  <button class="icon-btn" id="zoomOut" type="button" aria-label="缩小网络">−</button>
+                  <button class="icon-btn" id="zoomIn" type="button" aria-label="放大网络">+</button>
+                  <button class="icon-btn" id="zoomReset" type="button" aria-label="重置缩放">⌖</button>
+                  <button class="icon-btn" id="focusCore" type="button" aria-label="聚焦核心传播者" title="聚焦核心传播者">◎</button>
+                </div>
+              </div>
+              <div class="graph-stage" id="graphStage">
+                <svg id="netSvg" role="img" aria-label="可交互的传播网络图">
+                  <g id="netViewport"><g id="netEdges"></g><g id="netNodes"></g></g>
+                </svg>
+                <div class="graph-hud">
+                  <span class="hud-pill" id="hudEvent">EVENT —</span>
+                  <span class="hud-pill" id="hudHint">拖动节点 · 滚轮缩放 · 点击查看</span>
+                </div>
+                <div class="legend-box" id="netLegend">
+                  <div class="lab-label">Node Roles</div>
+                  <span class="legend-item"><i style="background:#e99b68"></i>来源帖账号</span>
+                  <span class="legend-item"><i style="background:#cfe2f3"></i>核心传播者</span>
+                  <span class="legend-item"><i style="background:#7fa8cf"></i>早期放大器</span>
+                  <span class="legend-item"><i style="background:#5a636e"></i>一般参与者</span>
+                  <span class="legend-item"><i style="border:1px solid #c2554a;background:transparent"></i>疑似自动化行为</span>
+                  <div class="lab-label" style="margin-top:5px">Edges</div>
+                  <span class="legend-item"><i class="line"></i>转发</span>
+                  <span class="legend-item"><i class="line dash"></i>引用</span>
+                </div>
+                <div class="net-tip" id="netTip" role="status"></div>
+              </div>
+              <div class="timeline">
+                <div class="tl-controls">
+                  <button class="tl-play" id="tlPlay" type="button" aria-label="播放时间演化">
+                    <svg viewBox="0 0 10 10" id="tlPlayIcon"><path d="M1 0l8 5-8 5z"/></svg>
+                  </button>
+                  <div class="tl-time"><b id="tlClock">00:00</b> <span>/ <b id="tlTotal">03:00</b></span></div>
+                  <div class="tl-spacer"></div>
+                  <button class="lab-btn sm" id="tlStep" type="button">+1 min</button>
+                  <div class="tl-speed">
+                    <span class="lab-label">速度</span>
+                    <label class="sr-only" for="tlSpeed">播放速度</label>
+                    <select class="lab-select" id="tlSpeed">
+                      <option value="0.5">0.5×</option>
+                      <option value="1" selected>1×</option>
+                      <option value="2">2×</option>
+                      <option value="4">4×</option>
+                    </select>
+                  </div>
+                  <span class="tl-readout" id="tlActive">0 / 0 节点</span>
+                </div>
+                <div class="tl-track">
+                  <label class="sr-only" for="tlRange">传播时间轴</label>
+                  <input type="range" id="tlRange" min="0" max="180" value="180" step="0.5">
+                </div>
+                <div class="tl-ticks"><span>0m</span><span>45m</span><span>90m</span><span>135m</span><span>180m</span></div>
+              </div>
+            </div>
+
+            <aside class="metrics-panel">
+              <div class="metric-grid">
+                <div class="metric"><span>Cascade Size</span><b id="mCascade">—</b></div>
+                <div class="metric"><span>Max Depth</span><b id="mDepth">—</b></div>
+                <div class="metric"><span>Avg Degree</span><b id="mDegree">—</b></div>
+                <div class="metric"><span>Velocity</span><b id="mVelocity">—</b></div>
+                <div class="metric"><span>Key Influencers</span><b id="mInfluencers">—</b></div>
+                <div class="metric"><span>Communities</span><b id="mCommunities">—</b></div>
+              </div>
+              <div class="side-tabs" role="tablist" aria-label="侧栏信息">
+                <button class="side-tab" data-side="node" role="tab" aria-selected="false">节点</button>
+                <button class="side-tab is-active" data-side="infl" role="tab" aria-selected="true">传播者</button>
+                <button class="side-tab" data-side="comm" role="tab" aria-selected="false">社群</button>
+              </div>
+              <div class="side-body">
+                <div id="sideNode" hidden>
+                  <div class="empty-side">点击网络中的节点查看账号、到达时间与影响范围。</div>
+                </div>
+                <div id="sideInfl"></div>
+                <div id="sideComm" hidden></div>
+              </div>
+              <div class="handoff">
+                <div class="txt"><b>已识别 <span id="handoffCount">0</span> 个关键节点</b><span id="handoffEvent">等待阶段 02 分析</span></div>
+                <button class="lab-btn" id="toIntervene" type="button">进入干预 <span class="arw">→</span></button>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ============ STAGE 03 ============ -->
+        <section class="stage-panel" id="stage3" data-stage-panel="3" role="tabpanel" aria-label="干预模拟">
+          <div class="intervene-grid">
+            <div class="console-panel">
+              <div class="console-head">
+                <span class="lab-label">Intervention Console</span>
+                <span class="demo-flag">SIMULATION</span>
+              </div>
+              <div class="strategy-list" id="strategyList" role="radiogroup" aria-label="干预策略">
+                <button class="strategy is-active" data-strategy="baseline" role="radio" aria-checked="true" type="button">
+                  <span class="sel"></span>
+                  <span><span class="s-name"><em>A</em>Baseline</span><span class="s-desc">不做任何干预，作为对照。</span></span>
+                </button>
+                <button class="strategy" data-strategy="warning" role="radio" aria-checked="false" type="button">
+                  <span class="sel"></span>
+                  <span><span class="s-name"><em>B</em>Warning Label</span><span class="s-desc">在疑似内容上附加风险提示。</span></span>
+                </button>
+                <button class="strategy" data-strategy="downrank" role="radio" aria-checked="false" type="button">
+                  <span class="sel"></span>
+                  <span><span class="s-name"><em>C</em>Downranking</span><span class="s-desc">降低内容在信息流中的分发权重。</span></span>
+                </button>
+                <button class="strategy" data-strategy="node" role="radio" aria-checked="false" type="button">
+                  <span class="sel"></span>
+                  <span><span class="s-name"><em>D</em>Node Intervention</span><span class="s-desc">限制关键传播节点的后续扩散。</span></span>
+                </button>
+                <button class="strategy" data-strategy="factcheck" role="radio" aria-checked="false" type="button">
+                  <span class="sel"></span>
+                  <span><span class="s-name"><em>E</em>Fact-check</span><span class="s-desc">在传播窗口内发布辟谣信息。</span></span>
+                </button>
+              </div>
+              <div class="console-body">
+                <div class="control">
+                  <div class="control-head"><span>Intervention Time</span><b id="ivTimeOut">30<small>min</small></b></div>
+                  <div class="tl-track">
+                    <label class="sr-only" for="ivTime">干预启动时间</label>
+                    <input type="range" id="ivTime" min="5" max="150" step="1" value="30">
+                  </div>
+                  <div class="tl-ticks"><span>5m</span><span>75m</span><span>150m</span></div>
+                  <p class="control-hint" id="ivHint">此刻仍有 0 条传播边尚未发生</p>
+                </div>
+                <div class="control">
+                  <div class="control-head"><span>Intensity</span><b id="ivIntOut">60<small>%</small></b></div>
+                  <label class="sr-only" for="ivInt">干预强度</label>
+                  <input type="range" id="ivInt" min="20" max="100" step="5" value="60" style="width:100%">
+                  <div class="tl-ticks"><span>轻度</span><span>中等</span><span>强</span></div>
+                </div>
+                <div class="control">
+                  <div class="control-head"><span>Targeted Nodes</span><b id="ivTargetCount">3<small>个</small></b></div>
+                  <div class="target-list" id="ivTargets"></div>
+                </div>
+                <button class="lab-btn primary run-btn" id="runSim" type="button">RUN SIMULATION</button>
+                <div class="run-status" id="runStatus" style="margin-top:9px"><i></i><span>尚未运行</span></div>
+                <details class="assumption">
+                  <summary>模型假设与参数</summary>
+                  <p><b>模型：</b>在观测级联上做反事实回放。每条传播边代表一次可能发生的转发，若父节点在边的时间戳前已激活，则该边以概率 p 通过。p 由策略、强度与节点权重决定，干预只影响启动时间之后的边。</p>
+                  <p><b>次数：</b>每个策略 240 次蒙特卡洛，共用同一组随机数，因此策略间差异来自策略本身而非抽样噪声。曲线为逐分钟到达人数的均值。</p>
+                  <p><b>效率：</b>降幅 ÷ 策略成本系数（提示 0.3 / 降权 0.6 / 辟谣 0.8 / 节点 1.0），用于比较单位投入的收益，不是平台真实成本。</p>
+                </details>
+              </div>
+            </div>
+
+            <div class="sim-main">
+              <div class="sim-top">
+                <div class="sim-panel">
+                  <div class="sim-panel-head">
+                    <span class="lab-label">Propagation Network</span>
+                    <span class="lab-label" id="simNetState">BASELINE</span>
+                  </div>
+                  <div class="sim-net" id="simNet">
+                    <svg id="simSvg" role="img" aria-label="干预后的传播网络">
+                      <g id="simViewport"><g id="simEdges"></g><g id="simNodes"></g></g>
+                    </svg>
+                    <span class="net-flag">SIMULATION</span>
+                    <div class="sim-legend">
+                      <span><i style="background:#cfe2f3"></i>仍可到达</span>
+                      <span><i style="background:transparent;border:1px solid #6b3a33"></i>被阻断</span>
+                      <span><i style="background:#e99b68"></i>被干预节点</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="sim-panel">
+                  <div class="sim-panel-head">
+                    <span class="lab-label">Reach over Time</span>
+                    <span class="lab-label" id="simChartMeta">—</span>
+                  </div>
+                  <div class="sim-chart-wrap" id="simChartWrap">
+                    <svg class="chart-svg" id="simChart" viewBox="0 0 420 246" preserveAspectRatio="none" aria-label="五种策略的到达人数曲线"></svg>
+                    <div class="chart-tip" id="chartTip"></div>
+                    <div class="chart-empty" id="chartEmpty">运行模拟后显示五种策略的到达曲线。<br>悬停查看任意时刻的数值。</div>
+                  </div>
+                </div>
+              </div>
+              <div class="sim-bottom">
+                <div class="sim-panel">
+                  <div class="sim-panel-head">
+                    <span class="lab-label">Strategy Comparison</span>
+                    <span class="lab-label">240 runs · 共同随机数</span>
+                  </div>
+                  <div class="rank-table" id="rankTable">
+                    <div class="rank-head"><span>Strategy</span><span>Reach</span><span>Reduction</span><span>Efficiency</span></div>
+                    <div id="rankRows"><div class="empty-side">尚未运行实验。</div></div>
+                  </div>
+                </div>
+                <div class="report">
+                  <div class="report-head">
+                    <span class="lab-label">Experiment Report</span>
+                    <span class="lab-label" id="reportStamp">—</span>
+                  </div>
+                  <div class="report-grid">
+                    <div class="report-cell"><span>Selected Strategy</span><b id="repStrategy">—</b></div>
+                    <div class="report-cell"><span>Intervention Time</span><b id="repTime">—</b></div>
+                    <div class="report-cell"><span>Reduction in Spread</span><b class="risk" id="repReduction">—</b></div>
+                    <div class="report-cell"><span>Estimated Reach Cut</span><b class="blue" id="repReach">—</b></div>
+                  </div>
+                  <p class="report-text" id="repText">运行模拟后，将根据实际模拟输出生成实验总结。</p>
+                  <div class="report-actions">
+                    <button class="lab-btn sm" id="exportJson" type="button">导出记录 JSON</button>
+                    <button class="lab-btn sm" id="exportCsv" type="button">导出曲线 CSV</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- 数据弹窗 -->
+      <div class="modal-backdrop" id="dataModal" role="dialog" aria-modal="true" aria-labelledby="dataModalTitle">
+        <div class="modal">
+          <div class="modal-head">
+            <div>
+              <h3 id="dataModalTitle">数据集与字段映射</h3>
+              <span>数据层与可视化层分离，载入后重新校验并重建网络</span>
+            </div>
+            <button class="modal-close" id="modalClose" type="button" aria-label="关闭">×</button>
+          </div>
+          <div class="modal-body">
+            <div class="modal-tabs" role="tablist" aria-label="数据来源">
+              <button class="modal-tab is-active" data-pane="demo" role="tab" aria-selected="true" type="button">内置数据</button>
+              <button class="modal-tab" data-pane="json" role="tab" aria-selected="false" type="button">JSON 事件</button>
+              <button class="modal-tab" data-pane="csv" role="tab" aria-selected="false" type="button">CSV 传播边</button>
+            </div>
+
+            <div class="data-pane is-active" data-pane-body="demo">
+              <div class="dataset-list" id="datasetList"></div>
+              <p class="hint-text">内置数据按 PHEME 讨论线程的结构特征合成：回复树深度、分支形态与到达节奏参照公开语料，账号与文本为虚构。它用于演示完整流程，不代表真实事件、真实用户或真实模型输出。</p>
+            </div>
+
+            <div class="data-pane" data-pane-body="json">
+              <div class="drop-zone" id="jsonDrop">
+                <p>粘贴完整事件 JSON，或选择本地 .json 文件</p>
+                <label class="file-btn">选择 JSON 文件<input type="file" id="jsonFile" accept=".json,application/json"></label>
+              </div>
+              <label class="sr-only" for="jsonText">JSON 内容</label>
+              <textarea class="code-area" id="jsonText" spellcheck="false" placeholder='{ "event_id": "e1", "title": "...", "users": [], "tweets": [], "propagation": [] }'></textarea>
+              <div class="data-log" id="jsonLog">必填 propagation[]（source_id / target_id / timestamp）；users[] 与 tweets[] 可缺省，将按节点自动补全。</div>
+              <div class="modal-foot">
+                <span class="hint-text" style="margin:0">仅在本机解析，不上传任何文件。</span>
+                <button class="lab-btn primary" id="jsonApply" type="button">校验并载入</button>
+              </div>
+            </div>
+
+            <div class="data-pane" data-pane-body="csv">
+              <div class="drop-zone" id="csvDrop">
+                <p>边表格式：source, target, timestamp, interaction_type<br>可额外包含 text / label 列</p>
+                <label class="file-btn">选择 CSV 文件<input type="file" id="csvFile" accept=".csv,text/csv"></label>
+              </div>
+              <div class="mapping-grid" id="csvMapping"></div>
+              <div id="csvPreview"></div>
+              <div class="data-log" id="csvLog">尚未载入文件。</div>
+              <div class="modal-foot">
+                <span class="hint-text" style="margin:0">时间列支持分钟数或 ISO 时间戳，将换算为相对分钟。</span>
+                <button class="lab-btn primary" id="csvApply" type="button" disabled>校验并载入</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lab-toast" id="labToast" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="findings section-pad" id="findings">
+      <div class="section-kicker reveal">KEY FINDINGS <span>IN BRIEF</span></div>
+      <h2 class="reveal">三个发现，<br><span class="muted">一个核心判断。</span></h2>
+      <div class="finding-list">
+        <article class="finding reveal"><span>01</span><div><h3>完整信息不等于早期预警。</h3><p>文本与结构融合在完整观测下取得较高 Macro-F1，但早期快照中虚假类召回仍然有限。</p></div><b>DETECT</b></article>
+        <article class="finding reveal"><span>02</span><div><h3>传播节奏比树形结构更有区分度。</h3><p>PHEME 中谣言更早达到半程、持续更短；Hawkes 分支比无显著差异，差异主要体现在背景到达强度。</p></div><b>ANALYZE</b></article>
+        <article class="finding reveal"><span>03</span><div><h3>干预时机比扩大名额更关键。</h3><p>在 PHEME 回放中，同样干预 3 个账号，启动时间提前 20 分钟，新增参与人数降幅由 21.8% 升至 47.4%。</p></div><b>INTERVENE</b></article>
+      </div>
+    </section>
+
+    <section class="conclusion dark-section" id="conclusion">
+      <div class="conclusion-inner section-pad">
+        <span class="mini-kicker reveal">CONCLUSION</span>
+        <h2 class="reveal">传播形态，<br>不是稳定的<br><em>真实性指纹。</em></h2>
+        <p class="conclusion-text reveal">在本研究的实验语料中，时间特征比树形结构更能体现谣言传播的独特性。预警系统的价值，不仅在于识别出多少条谣言，也在于提醒发出时，还有多少传播来得及阻断。</p>
+        <div class="conclusion-rule"></div>
+        <div class="credits reveal"><div><b>基于图神经网络的社交网络虚假信息传播分析、溯源与干预研究</b><span>管星博 · 宋嘉轩 · 朱陈昊</span></div><div><b>上海交通大学</b><span>AI3602 数据挖掘课程大作业</span></div></div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#top"><span class="brand-mark"><i></i><i></i><i></i></span><span>传播研究 <small>AI3602 · SJTU</small></span></a>
+    <span>研究展示 · 2026</span><a href="#top">回到顶部 ↑</a>
+  </footer>
+  <script src="js/main.js"></script>
+  <script src="js/lab/data.js"></script>
+  <script src="js/lab/analysis.js"></script>
+  <script src="js/lab/graph.js"></script>
+  <script src="js/lab/charts.js"></script>
+  <script src="js/lab/simulation.js"></script>
+  <script src="js/lab/detect.js"></script>
+  <script src="js/lab/analyze.js"></script>
+  <script src="js/lab/intervene.js"></script>
+  <script src="js/lab/app.js"></script>
+</body>
+</html>
