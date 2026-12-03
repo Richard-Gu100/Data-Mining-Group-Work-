@@ -16,10 +16,10 @@
 .
 ├── index.html            页面结构（含 #lab 交互实验室）
 ├── css/
-│   ├── style.css         站点原有样式
+│   ├── style.css         站点样式
 │   └── lab.css           交互实验室样式
 ├── js/
-│   ├── main.js           站点原有脚本
+│   ├── main.js           站点脚本
 │   └── lab/
 │       ├── data.js       数据层：内置数据集、CSV/JSON 解析与字段归一化
 │       ├── analysis.js   传播树构建、深度/后代、介数中心性、社群划分
@@ -108,10 +108,10 @@ Simply open `https://Richard-Gu100.github.io/Data-Mining-Group-Work-/` directly.
 .
 ├── index.html            Page structure (including the #lab interactive laboratory)
 ├── css/
-│   ├── style.css         Original site styles
+│   ├── style.css         Site styles
 │   └── lab.css           Interactive laboratory styles
 ├── js/
-│   ├── main.js           Original site scripts
+│   ├── main.js           Site scripts
 │   └── lab/
 │       ├── data.js       Data layer: built-in datasets, CSV/JSON parsing, and field normalization
 │       ├── analysis.js   Propagation tree construction, depth/descendants, betweenness centrality, and community detection
