@@ -6,6 +6,10 @@
 
 直接打开 `index.html` 即可。
 
+## 在线预览
+
+打开 https://Richard-Gu100.github.io/Data-Mining-Group-Work-/ 网址即可。
+
 ## 文件结构
 
 ```text
@@ -93,6 +97,10 @@ A single-page research showcase website based on the research poster for this ex
 ## Local Preview
 
 Simply open `index.html` directly.
+
+## Online Preview
+
+Simply open `https://Richard-Gu100.github.io/Data-Mining-Group-Work-/` directly.
 
 ## File Structure
 
